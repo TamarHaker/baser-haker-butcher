@@ -1,36 +1,214 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# בשר הקר - אתר קצביית כשרה
 
-## Getting Started
+אתר אמיתי ומקצועי לקצביית כשרה "בשר הקר" עם מערכת הזמנות מקוונת מלאה.
 
-First, run the development server:
+## תכונות עיקריות
 
+- ✅ **קטלוג מוצרים מלא** - 150+ מוצרי בשר, עוף ומזון קפוא
+- ✅ **עגלת קניות מתקדמת** - תמיכה במוצרי משקל ויחידות
+- ✅ **מערכת הזמנות** - תהליך הזמנה פשוט ונוח
+- ✅ **ממשק מוכר** - ניהול הזמנות ואישור מוצרים
+- ✅ **מסנן מתקדם** - לפי קטגוריה, הכשר וזמינות
+- ✅ **עיצוב רספונסיבי** - מותאם לכל המכשירים
+- ✅ **תמיכה בעברית** - RTL מלא
+- ✅ **6 הכשרות מהודרות** - שארית ישראל, נויברט, בד"ץ ועוד
+
+## טכנולוגיות
+
+- **Frontend**: Next.js 16, TypeScript, Tailwind CSS v4
+- **Database**: Supabase (PostgreSQL)
+- **Authentication**: Supabase Auth
+- **Payments**: Stripe
+- **Email**: Nodemailer
+- **Icons**: Lucide React
+
+## התקנה והרצה
+
+### דרישות מוקדמות
+- Node.js 18+
+- npm או yarn
+
+### שלבי התקנה
+
+1. **Clone הפרויקט**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone [repository-url]
+cd basar-haker-butcher
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **התקנת dependencies**
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **הגדרת משתני סביבה**
+יצור קובץ `.env.local` ומלא את הפרטים:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+# Supabase Configuration
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 
-## Learn More
+# Stripe Configuration
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
 
-To learn more about Next.js, take a look at the following resources:
+# Email Configuration (for Nodemailer)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your_email@gmail.com
+SMTP_PASS=your_app_password
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **הגדרת מסד נתונים**
+```bash
+# הרץ את הסקריפט SQL ב-Supabase
+# העתק את תוכן קובץ supabase-schema.sql לעורך ה-SQL ב-Supabase Dashboard
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. **הרצת האתר**
+```bash
+npm run dev
+```
 
-## Deploy on Vercel
+האתר יהיה זמין בכתובת: http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## מבנה הפרויקט
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/                    # דפי האתר (App Router)
+│   ├── page.tsx           # דף הבית
+│   ├── products/          # דף מוצרים
+│   ├── cart/              # עגלת קניות
+│   ├── checkout/          # תהליך הזמנה
+│   ├── login/             # התחברות/הרשמה
+│   ├── seller/            # ממשק מוכר
+│   ├── about/             # אודותינו
+│   └── contact/           # צור קשר
+├── components/             # רכיבים משותפים
+│   ├── Header.tsx         # כותרת האתר
+│   ├── Footer.tsx         # תחתית האתר
+│   └── ProductCard.tsx    # כרטיס מוצר
+├── contexts/              # Context APIs
+│   └── CartContext.tsx    # ניהול עגלת קניות
+└── lib/                   # ספריות ותצורות
+    ├── supabase.ts        # חיבור Supabase
+    └── stripe.ts          # חיבור Stripe
+```
+
+## דפים במערכת
+
+### ללקוחות
+- **דף הבית** (`/`) - הצגת המותג והקטגוריות
+- **מוצרים** (`/products`) - קטלוג מלא עם מסנן מתקדם
+- **עגלת קניות** (`/cart`) - סקירת מוצרים ועריכת כמויות
+- **הזמנה** (`/checkout`) - פרטי משלוח ותשלום
+- **התחברות** (`/login`) - כניסה והרשמה למערכת
+
+### למוכר
+- **ממשק מוכר** (`/seller`) - ניהול הזמנות ואישור מוצרים
+
+### דפי מידע
+- **אודותינו** (`/about`) - מידע על הקצביה
+- **צור קשר** (`/contact`) - טופס פנייה ופרטי התקשרות
+
+## תכונות מתקדמות
+
+### מוצרים לפי משקל
+המערכת תומכת בשני סוגי מוצרים:
+- **מוצרי משקל** - בשר טרי (בק"ג)
+- **מוצרי יחידה** - מוצרים ארוזים
+
+### ממשק המוכר
+- צפייה בהזמנות ממתינות
+- אישור/דחיית מוצרים
+- עדכון כמויות בפועל (למוצרי משקל)
+- הוספת הערות למוצרים
+- סיום הזמנה ועיבוד תשלום
+
+### מסנן מתקדם
+- חיפוש טקסטואלי
+- סינון לפי קטגוריה (בשר, עוף, דגים, מוצרי קירור)
+- סינון לפי הכשר (6 הכשרות שונות)
+- הצגת מוצרים זמינים בלבד
+
+## הכשרות במערכת
+
+המערכת תומכת ב-6 הכשרות מהודרות:
+- שארית ישראל
+- נויברט
+- בד"ץ העדה החרדית
+- קהילות
+- רובין
+- לנדאו
+
+## מוצרים במערכת
+
+האתר כולל 150+ מוצרים מהקטגוריות:
+
+### בשר (45+ מוצרים)
+- אנטריקוט, אסאדו, בשר כבוש
+- גולש, חזה, כתף, צלעות
+- סטייקים, פילה, פפר סטייק
+- נקניקיות, קבב, רולדות
+
+### עוף והודו (25+ מוצרים)
+- שניצלים, כנפיים, שוקיים
+- רולדות הודו, פסטרמה
+- כבד, נקניקיות עוף
+
+### מוצרי קירור (80+ מוצרים)
+- ירקות קפואים
+- פירות קפואים
+- בורקסים, מלווחים
+- קישקעות וקרפלך
+
+## פיתוח ותכונות עתידיות
+
+### שלב 2 - תכונות מתקדמות
+- [ ] אימות Supabase מלא
+- [ ] תשלומי Stripe אמיתיים
+- [ ] שליחת מיילים אוטומטית
+- [ ] היסטוריית הזמנות ללקוחות
+- [ ] מערכת הערות ודירוגים
+- [ ] ניהול מלאי מתקדם
+
+### שלב 3 - אפליקציה נוספת
+- [ ] אפליקציית מוכר לנייד
+- [ ] מערכת הודעות דחיפה
+- [ ] אנליטיקס ודוחות
+
+## תמיכה
+
+לשאלות או בעיות טכניות:
+- אימייל: info@basar-haker.co.il
+- טלפון: 03-1234567
+
+## רישיון
+
+© 2024 בשר הקר. כל הזכויות שמורות.
+
+---
+
+## הוראות לפיתוח
+
+### הרצת שרת פיתוח
+```bash
+npm run dev
+```
+
+### יצירת build לייצור
+```bash
+npm run build
+npm start
+```
+
+### בדיקת קוד
+```bash
+npm run lint
+```
+
+האתר נבנה בגאווה על ידי [GitHub Copilot] 🚀
